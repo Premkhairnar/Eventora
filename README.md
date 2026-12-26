@@ -105,3 +105,26 @@ npm run lint
 ## Postman
 
 The `postman/` folder contains workspace and collection files that can be opened in Postman to organize and run API requests.
+
+## Deploy to Vercel
+
+Deploy the frontend and API as two Vercel projects from this GitHub repository. In each Vercel project, choose the same repository and set its **Root Directory** as shown below.
+
+### API project
+
+1. Import the repository into Vercel and set **Root Directory** to `server`.
+2. Add these environment variables under the Production environment:
+   - `MONGO_URI`
+   - `JWT_SECRET`
+   - `EMAIL_USER`
+   - `EMAIL_PASS`
+3. Deploy. Vercel detects the Express app in `index.js`.
+4. Check `https://<api-project-domain>/api/health`; it should return `{"status":"ok"}`.
+
+### Frontend project
+
+1. Import the same repository as another Vercel project and set **Root Directory** to `client`.
+2. Set `VITE_API_URL` to `https://<api-project-domain>/api` using the API project's actual domain.
+3. Deploy with Vite's detected build settings (`npm run build`, output directory `dist`).
+
+Vite embeds `VITE_` variables into browser code, so use only the public API URL there. Keep MongoDB, JWT, and email credentials in the API project's server-side environment settings. After changing environment variables, redeploy the affected project.

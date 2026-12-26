@@ -13,6 +13,9 @@ const booking = require('./routes/bookings');
 const app= express();
 app.use(cors());
 app.use(express.json());
+app.get('/api/health', (req, res) => {
+    res.json({ status: 'ok' });
+});
 //routes
 app.use('/api/auth',auth);
 app.use('/api/events', event);
