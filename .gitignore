@@ -1,0 +1,15 @@
+# Dependencies and generated output
+node_modules/
+dist/
+dist-ssr/
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Logs and local editor files
+*.log
+.DS_Store
+.vscode/
+.idea/
